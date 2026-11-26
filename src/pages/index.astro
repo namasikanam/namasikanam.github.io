@@ -3,11 +3,14 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Fold from "../components/Fold.astro";
 import PublicationItem from "../components/Publication.astro";
-import { publicationsByYear, outcomeSymbols } from "../data/publications";
+import { publicationsByYear, talks, outcomeSymbols } from "../data/publications";
 import { courses } from "../data/teaching";
+import { honorGroups } from "../data/honors";
 
 // Flip to true to show the Blog section (posts live in posts/*.md).
 const SHOW_BLOG = false;
+// One flat list, newest first (the sort is stable, so same-year order is kept).
+const honors = honorGroups.flatMap((g) => g.honors).sort((a, b) => b.year - a.year);
 const posts = SHOW_BLOG
   ? (await getCollection("posts")).sort((a, b) => b.id.localeCompare(a.id))
   : [];
@@ -34,7 +37,7 @@ const posts = SHOW_BLOG
       I'm interested in formal verification, especially its application to security and its interplay with machine learning.
     </p>
     <p>
-      I received my bachelor's degree in 2021 and my master's degree in 2024 from Tsinghua University.
+      I received my bachelor's degree in 2021 and my master's degree in 2024 from Tsinghua University, with a master's thesis on superoptimization with the aid of formal verification and large language models <a href="/papers/master-thesis.pdf">[thesis (in Chinese)]</a>.
       During the time, I did internships at <a href="https://en.megvii.com/" target="_blank">Megvii</a> and <a href="https://www.realai.ai/" target="_blank">RealAI</a>, and involved in <a href="https://closed.social/">Closed Social</a>.
     </p>
     <p>
@@ -55,9 +58,6 @@ const posts = SHOW_BLOG
   </Fold>
 
   <Fold title="Publications">
-    <p>
-      Statistics: <a href="https://scholar.google.com/citations?user=AcTW7lQAAAAJ">Google Scholar</a>.
-    </p>
     <div class="legend-box">
       Besides the publication lists, I also list the uncomfortable stories behind my papers. The reason is that, I don't really like the success narratives, while I understand the cruelty of this competitive world. And I hope these can encourage those who are struggling with rejections.
       <div class="legend-symbols">
@@ -80,6 +80,12 @@ const posts = SHOW_BLOG
     ))}
   </Fold>
 
+  <Fold title="Talks & Posters">
+    <ul>
+      {talks.map((talk) => <PublicationItem pub={talk} />)}
+    </ul>
+  </Fold>
+
   <Fold title="Teaching">
     <p>I served as teaching assistants for the following courses at Tsinghua University:</p>
     <ul>
@@ -99,6 +105,26 @@ const posts = SHOW_BLOG
     <p>
       I like teaching, for the love of knowledge and the empathy with every student. I am lucky to have a group of friends who are enthusiastic about teaching.
     </p>
+  </Fold>
+
+  <Fold title="Selected Awards">
+    <ul class="honors">
+      {honors.map((honor) => (
+        <li>
+          <span class="paper-title">{honor.award}.</span>
+          {" "}{honor.event}, {honor.when ?? honor.year}.
+          {honor.links?.map((link) => (
+            <> <a href={link.href}>[{link.label}]</a></>
+          ))}
+        </li>
+      ))}
+    </ul>
+  </Fold>
+
+  <Fold title="Services">
+    <ul>
+      <li>Student Volunteer, POPL 2026</li>
+    </ul>
   </Fold>
 
   {SHOW_BLOG && (
@@ -125,9 +151,15 @@ const posts = SHOW_BLOG
       <li>Computer-aided security proofs for the working cryptographer (CRYPTO 2011)</li>
       <li>Transformers are Inherently Succinct (ICLR 2026)</li>
     </ul>
-    <h3><span class="paper-title"><a href="/crypto-hardness/">AI Attempts on Hardness Assumptions in Cryptography</a></span></h3>
   </Fold>
 </Base>
+
+<style>
+  /* Honors: one line per honor, so tighter than the publication list. */
+  .honors li {
+    margin-bottom: 6px;
+  }
+</style>
 
 <script>
   // Touch support for abbr tooltips

@@ -16,20 +16,32 @@ const { pub } = Astro.props;
     </>
   )}
   {pub.links?.map((link) => <a href={link.href}>[{link.label}]</a>)}
-  <br />
-  <span class="paper-meta">
-    {pub.authors.map((a, i) => (
-      <>
-        {a.self ? (
-          <strong>{a.name}{a.star && "*"}</strong>
-        ) : (
-          <>{a.name}{a.star && "*"}</>
-        )}
-        {i < pub.authors.length - 1 ? ", " : "."}
-      </>
-    ))}
-    {pub.authorNote && ` ${pub.authorNote}`}
-  </span>
+  {pub.journalVersion && (
+    <>
+      <br />
+      Journal version: <span class="paper-title">{pub.journalVersion.title}</span>
+      {" " + pub.journalVersion.venue + " "}
+      {pub.journalVersion.links?.map((link) => <a href={link.href}>[{link.label}]</a>)}
+    </>
+  )}
+  {pub.authors && (
+    <>
+      <br />
+      <span class="paper-meta">
+        {pub.authors.map((a, i) => (
+          <>
+            {a.self ? (
+              <strong>{a.name}{a.star && "*"}</strong>
+            ) : (
+              <>{a.name}{a.star && "*"}</>
+            )}
+            {i < pub.authors!.length - 1 ? ", " : "."}
+          </>
+        ))}
+        {pub.authorNote && ` ${pub.authorNote}`}
+      </span>
+    </>
+  )}
   {pub.history && (
     <>
       <br />

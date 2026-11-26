@@ -1,5 +1,6 @@
 // The publication list. To add a paper, append an entry to the right year
 // (or start a new year group at the top) — the homepage renders everything here.
+// Only peer-reviewed papers go here; talks and posters go in `talks` below.
 
 export type Outcome = "rej" | "maj" | "min" | "acc";
 
@@ -18,7 +19,14 @@ export interface Publication {
   /** Highlighted award note shown in parentheses after the venue. */
   award?: string;
   links?: { label: string; href: string }[];
-  authors: Author[];
+  /** A journal version of the same work, shown as a second line of this entry. */
+  journalVersion?: {
+    title: string;
+    venue: string;
+    links?: { label: string; href: string }[];
+  };
+  /** Omitted for solo talks and posters, where the list would just be me. */
+  authors?: Author[];
   /** Note after the author list, e.g. "(alphabetical order)". */
   authorNote?: string;
   /** The full submission history, in order. */
@@ -40,24 +48,20 @@ export const publicationsByYear: { year: number; publications: Publication[] }[]
     publications: [
       {
         title: "(Dis) Proving Spectre Security with Speculation-Passing Style.",
+        venue: "OOPSLA 2026.",
         links: [{ label: "paper", href: "https://arxiv.org/abs/2510.11573" }],
         authors: [
-          { name: "Santiago Arranz-Olmos" },
-          { name: "Gilles Barthe" },
-          { name: "Lionel Blatter" },
-          me,
-          { name: "Zhiyuan Zhang" },
+          { name: "Santiago Arranz-Olmos", star: true },
+          { name: "Gilles Barthe", star: true },
+          { name: "Lionel Blatter", star: true },
+          { ...me, star: true },
+          { name: "Zhiyuan Zhang", star: true },
         ],
-        authorNote: "(alphabetical order)",
+        authorNote: "(* alphabetical order)",
         history: [
           { venue: "OOPSLA 2026", outcome: "min" },
           { venue: "OOPSLA 2026", outcome: "acc" },
         ],
-      },
-      {
-        title: "Modular Verification of Probabilistic Constant-Time.",
-        venue: "PriSC 2026.",
-        authors: [me],
       },
     ],
   },
@@ -89,25 +93,6 @@ export const publicationsByYear: { year: number; publications: Publication[] }[]
           { venue: "SP 2024", outcome: "acc" },
         ],
       },
-      {
-        title:
-          "Superoptimization with the aid of formal verification and large language models.",
-        venue: "Master's Thesis.",
-        links: [{ label: "thesis (in Chinese)", href: "/papers/master-thesis.pdf" }],
-        authors: [me],
-      },
-    ],
-  },
-  {
-    year: 2023,
-    publications: [
-      {
-        title:
-          "On Lightweight Hoare Logic of Probabilistic Programs: A Bound Tighter than the Union Bound.",
-        venue: "PLDI SRC 2023.",
-        links: [{ label: "poster", href: "/posters/pldi2023.pdf" }],
-        authors: [me],
-      },
     ],
   },
   {
@@ -123,6 +108,12 @@ export const publicationsByYear: { year: number; publications: Publication[] }[]
           { label: "talk", href: "https://lcs.ios.ac.cn/setta2022/talks/xingyu_xie.mp4" },
           { label: "code", href: "https://github.com/thufv/mastery" },
         ],
+        journalVersion: {
+          title:
+            "On the Methodology of Three-Way Structured Merge in Version Control Systems: Top-Down, Bottom-Up, or Both.",
+          venue: "JSA 2023.",
+          links: [{ label: "paper", href: "https://doi.org/10.1016/j.sysarc.2023.103011" }],
+        },
         authors: [
           { name: "Fengmin Zhu", star: true },
           { ...me, star: true },
@@ -143,5 +134,24 @@ export const publicationsByYear: { year: number; publications: Publication[] }[]
         ],
       },
     ],
+  },
+];
+
+// Talks and posters without a peer-reviewed paper behind them — these are
+// deliberately kept out of the publication list above.
+export const talks: Publication[] = [
+  {
+    title: "Modular Verification of Probabilistic Constant-Time.",
+    venue: "PriSC 2026.",
+    links: [
+      { label: "extended abstract", href: "/papers/prisc2026.pdf" },
+      { label: "slides", href: "/slides/prisc2026.pdf" },
+    ],
+  },
+  {
+    title:
+      "On Lightweight Hoare Logic of Probabilistic Programs: A Bound Tighter than the Union Bound.",
+    venue: "PLDI SRC 2023.",
+    links: [{ label: "poster", href: "/posters/pldi2023.pdf" }],
   },
 ];
