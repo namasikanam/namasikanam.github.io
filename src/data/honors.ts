@@ -36,18 +36,8 @@ export const honorGroups: { title: string; honors: Honor[] }[] = [
         when: "2018, 2021",
       },
       {
-        award: "Finalist",
-        event: "CodeVita S8, TCS Global Coding Contest",
-        year: 2020,
-      },
-      {
         award: "Gold Medal",
         event: "CCF Collegiate Computer Systems & Programming Contest (CCSP)",
-        year: 2019,
-      },
-      {
-        award: "Meritorious (Top 6%)",
-        event: "The Mathematical Contest in Modeling (MCM)",
         year: 2019,
       },
       {
@@ -59,11 +49,6 @@ export const honorGroups: { title: string; honors: Honor[] }[] = [
       {
         award: "Gold Medal",
         event: "National Olympiad in Informatics (NOI)",
-        year: 2016,
-      },
-      {
-        award: "Gold Medal (1st Place in China)",
-        event: "Asia-Pacific Informatics Olympiad (APIO)",
         year: 2016,
       },
     ],
